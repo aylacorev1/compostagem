@@ -1,0 +1,489 @@
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia da Compostagem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2') no-repeat center center fixed;
+  background-size:cover;
+  color:#333;
+  min-height:100vh;
+}
+
+header{
+  background:linear-gradient(135deg,#1b5e20,#4caf50);
+  color:#fff;
+  padding:50px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+header h1{
+  font-size:2.8rem;
+}
+
+nav{
+  background:#fff;
+  padding:15px;
+  text-align:center;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.hero{
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero h2{
+  background:rgba(27,94,32,0.75);
+  color:#fff;
+  padding:20px 30px;
+  border-radius:12px;
+  font-size:1.6rem;
+  animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.video-section{
+  max-width:950px;
+  margin:20px auto;
+  padding:0 15px;
+}
+
+.video-card{
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.video-card h2{
+  color:#1b5e20;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+video{
+  width:100%;
+  border-radius:15px;
+}
+
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:25px;
+  padding:0 15px;
+}
+
+.post{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  margin-bottom:20px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.post:hover{
+  transform:translateY(-10px) scale(1.02);
+}
+
+.post h2{
+  color:#1b5e20;
+  margin-bottom:10px;
+}
+
+.sidebar .card{
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  margin-bottom:20px;
+  transition:.3s;
+}
+
+.sidebar .card:hover{
+  transform:scale(1.05);
+}
+
+input,
+textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#2e7d32;
+  color:#fff;
+  border:none;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:#1b5e20;
+  transform:scale(1.05);
+}
+
+.fullPost{
+  display:none;
+  max-width:850px;
+  margin:40px auto;
+  background:#fff;
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+  line-height:1.8;
+}
+
+footer{
+  background:#1b5e20;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+
+@media(max-width:800px){
+  .container{
+    grid-template-columns:1fr;
+  }
+
+  .hero h2{
+    font-size:1.2rem;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱 Guia da Compostagem</h1>
+  <p>Tudo sobre compostagem doméstica e produção de adubo natural</p>
+</header>
+
+<nav onclick="goHome()">Início</nav>
+
+<section class="hero">
+  <h2>Transforme resíduos orgânicos em adubo rico para suas plantas</h2>
+</section>
+
+<section class="video-section">
+  <div class="video-card">
+    <h2>🎥 Vídeo sobre Compostagem</h2>
+
+    <!-- O vídeo está na pasta "videos" -->
+    <video controls>
+      <source src="videos/VID-20260529-WA0001.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
+
+  </div>
+</section>
+
+<div class="container" id="mainList">
+
+  <main id="posts"></main>
+
+  <aside class="sidebar">
+
+    <div class="card">
+      <h3>✍️ Criar Post</h3>
+
+      <input
+        type="text"
+        id="title"
+        placeholder="Título do post">
+
+      <textarea
+        id="content"
+        rows="8"
+        placeholder="Conteúdo do post"></textarea>
+
+      <button onclick="addPost()">
+        Publicar
+      </button>
+    </div>
+
+  </aside>
+
+</div>
+
+<div id="fullPost" class="fullPost"></div>
+
+<footer>
+  <p>© 2026 Guia da Compostagem</p>
+</footer>
+
+<script>
+
+const postsEl = document.getElementById('posts');
+const fullPostEl = document.getElementById('fullPost');
+const mainList = document.getElementById('mainList');
+
+const defaultPosts = [
+
+{
+title:"🌱 O que é Compostagem?",
+content:`A compostagem é um processo biológico de decomposição da matéria orgânica, realizado por microorganismos como bactérias e fungos, sob condições controladas de umidade, temperatura e aeração.
+
+Durante esse processo, restos de alimentos, folhas secas e outros resíduos orgânicos são transformados em húmus, um adubo rico em nutrientes que melhora a estrutura e a fertilidade do solo.
+
+A compostagem pode ser feita em pequena escala em casa, utilizando composteiras domésticas, ou em grande escala em centros de compostagem municipais. É uma prática acessível, econômica e extremamente benéfica para o meio ambiente.`
+},
+
+{
+title:"🍌 O que pode ir na composteira?",
+content:`Cascas de frutas (banana, maçã, laranja, melão).
+
+Restos de verduras e legumes (alface, couve, cenoura, abóbora).
+
+Borra de café e saquinhos de chá (sem grampo ou etiqueta de plástico).
+
+Folhas secas, capim e restos de poda de plantas.
+
+Cascas de ovos trituradas (ricas em cálcio).
+
+Papelão, jornal e papel de filtro de café (sem tinta colorida ou plastificado).
+
+Restos de arroz, macarrão e pão (em pequenas quantidades).
+
+Serragem e aparas de madeira não tratada.
+
+Pequenos galhos e ramos triturados.
+
+Restos de café e filtros usados.`
+},
+
+{
+title:"🚫 O que NÃO colocar na composteira?",
+content:`Carnes, peixes e frangos: atraem pragas e geram odores desagradáveis.
+
+Laticínios (leite, queijo, iogurte): decompõem-se lentamente e atraem moscas.
+
+Óleos e gorduras: dificultam a aeração e criam camadas impermeáveis no composto.
+
+Produtos químicos e medicamentos: contaminam o solo e prejudicam os microorganismos.
+
+Plásticos, vidros e metais: não são biodegradáveis.
+
+Fezes de animais carnívoros (cães e gatos): podem conter parasitas e patógenos.
+
+Restos de alimentos muito salgados ou temperados: prejudicam o equilíbrio biológico.`
+},
+
+{
+title:"🪱 Vermicompostagem: Compostagem com Minhocas",
+content:`A vermicompostagem é uma técnica que utiliza minhocas, especialmente a espécie Eisenia fetida (minhoca californiana), para acelerar a decomposição da matéria orgânica e produzir um adubo de alta qualidade.
+
+As minhocas consomem os resíduos orgânicos e excretam um húmus rico em nutrientes, com alta concentração de nitrogênio, fósforo e potássio, além de microorganismos benéficos para o solo.
+
+Para iniciar uma vermicomposteira, você precisa de um recipiente raso com furos, substrato inicial (serragem ou papelão picado), minhocas e resíduos orgânicos. Mantenha a umidade entre 60% e 80% e a temperatura entre 15°C e 25°C. Em 3 a 6 meses, o húmus estará pronto para uso.`
+},
+
+{
+title:"🌿 Benefícios da Compostagem para o Meio Ambiente",
+content:`Redução de resíduos orgânicos: até 50% do lixo doméstico pode ser compostado, diminuindo a pressão sobre aterros sanitários.
+
+Produção de adubo natural e gratuito: o húmus substitui fertilizantes químicos, economizando dinheiro e evitando a contaminação do solo.
+
+Melhora da fertilidade do solo: aumenta a capacidade de retenção de água, aeração e disponibilidade de nutrientes.
+
+Redução da emissão de gases de efeito estufa: evita a produção de metano (CH4) em aterros, um gás 25 vezes mais potente que o CO2.
+
+Promoção da biodiversidade do solo: favorece a presença de microorganismos benéficos, minhocas e outros organismos.
+
+Conscientização ambiental: incentiva hábitos sustentáveis e a economia circular.`
+},
+
+{
+title:"⚖️ Equilíbrio Carbono-Nitrogênio (C/N)",
+content:`O sucesso da compostagem depende do equilíbrio entre materiais ricos em carbono (C) e nitrogênio (N). A proporção ideal é de aproximadamente 30 partes de carbono para 1 parte de nitrogênio (30:1).
+
+Materiais ricos em carbono (secos, marrons): folhas secas, serragem, papelão, palha, aparas de madeira. Eles fornecem energia para os microorganismos e evitam odores.
+
+Materiais ricos em nitrogênio (úmidos, verdes): restos de frutas, verduras, borra de café, esterco animal, gramado aparado. Eles aceleram a decomposição e aquecem a pilha.
+
+Uma pilha com excesso de nitrogênio fica molhada, fedorenta e lenta. Com excesso de carbono, a decomposição fica muito lenta. Misture bem os materiais e ajuste conforme necessário.`
+},
+
+{
+title:"🌡️ Temperatura e Aeração na Compostagem",
+content:`A temperatura é um indicador importante do processo de compostagem. Uma pilha saudável passa por três fases térmicas:
+
+Fase mesofílica (20°C a 40°C): dura alguns dias, onde bactérias mesofílicas iniciam a decomposição.
+
+Fase termofílica (40°C a 65°C): dura semanas, onde bactérias termofílicas dominam e eliminam patógenos e sementes de plantas. É a fase mais ativa.
+
+Fase de maturação (abaixo de 40°C): o composto esfria e fungos e atuínomycetes finalizam o processo.
+
+A aeração é essencial para manter o processo aeróbio. Vire a pilha a cada 3 a 7 dias para oxigenar e redistribuir os materiais. Sem oxigênio, o processo torna-se anaeróbio, gerando odores de podre e ácido.`
+},
+
+{
+title:"💧 Umidade e pH na Compostagem",
+content:`A umidade ideal da pilha de compostagem fica entre 50% e 60%. Para testar, pegue um punhado de material e aperte: deve sair algumas gotas de água, mas não escorrer. Se estiver muito seca, adicione água ou materiais verdes. Se estiver muito úmida, adicione materiais secos e vire a pilha.
+
+O pH da compostagem varia naturalmente durante o processo. No início, tende a ser ácido (pH 5 a 6) devido à produção de ácidos orgânicos. Na fase termofílica, o pH sobe para alcalino (pH 8 a 9). Ao final, o composto maduro estabiliza em pH neutro a levemente ácido (6,5 a 7,5), ideal para a maioria das plantas.
+
+Evite adicionar cinzas de madeira em excesso, pois elevam muito o pH. Se o composto estiver muito ácido, adicione pequenas quantidades de cinza ou calcário dolomítico.`
+},
+
+{
+title:"🏠 Como Montar uma Composteira Doméstica",
+content:`1. Escolha o recipiente: pode ser uma composteira comprada, caixa de madeira, tambor de plástico com furos ou pilha no chão. O importante é ter boa aeração.
+
+2. Localização: escolha um local sombreado e próximo à cozinha para facilitar o descarte diário.
+
+3. Base: coloque uma camada de galhos ou pedras para drenar o excesso de água (lixiviado).
+
+4. Camadas alternadas: comece com materiais secos (folhas, papelão), depois adicione materiais úmidos (restos de comida). Mantenha a proporção de 3 partes secas para 1 parte úmida.
+
+5. Cobertura: cubra sempre os resíduos frescos com uma camada de material seco para evitar odores e pragas.
+
+6. Manutenção: vire a pilha semanalmente, controle a umidade e monitore a temperatura. Em 2 a 6 meses, dependendo do método, o composto estará pronto.`
+},
+
+{
+title:"🌾 Usando o Composto no Jardim e na Horta",
+content:`O composto maduro tem cor marrom escura, textura fofa, cheiro de terra fresca e não deve conter pedaços reconhecíveis de resíduos originais. Ele pode ser utilizado de diversas formas:
+
+Adubação de solo: misture 2 a 5 cm de composto na superfície do solo antes do plantio. Para hortas, use 1 a 2 kg por metro quadrado.
+
+Cobertura morta (mulching): espalhe uma camada de 3 a 5 cm ao redor das plantas para conservar umidade, controlar temperatura e suprimir ervas daninhas.
+
+Substrato para vasos: misture 1 parte de composto com 2 a 3 partes de terra comum e areia de construção para melhorar a drenagem.
+
+Chá de composto: coloque o composto em uma meia ou tecido fino e deixe de molho em água por 24 a 48 horas. Use o líquido diluído (1:10) para regar as plantas.
+
+Lembre-se: o composto é um adubo de liberação lenta, fornecendo nutrientes gradualmente ao longo de meses.`
+}
+
+];
+
+function loadPosts(){
+
+let posts = JSON.parse(localStorage.getItem('posts'));
+
+if(!posts){
+  posts = defaultPosts;
+  localStorage.setItem('posts', JSON.stringify(posts));
+}
+
+postsEl.innerHTML = '';
+
+posts.forEach((p,index)=>{
+
+postsEl.innerHTML += `
+<div class="post" onclick="openPost(${index})">
+  <h2>${p.title}</h2>
+  <p>${p.content.substring(0,90)}...</p>
+</div>
+`;
+
+});
+
+}
+
+function openPost(index){
+
+const posts = JSON.parse(localStorage.getItem('posts'));
+const p = posts[index];
+
+mainList.style.display='none';
+fullPostEl.style.display='block';
+
+fullPostEl.innerHTML = `
+<h1>${p.title}</h1>
+
+<p style="margin-top:20px;white-space:pre-line">
+${p.content}
+</p>
+
+<br>
+
+<button onclick="goHome()">
+⬅ Voltar
+</button>
+`;
+
+}
+
+function goHome(){
+
+fullPostEl.style.display='none';
+mainList.style.display='grid';
+
+}
+
+function addPost(){
+
+const title = document.getElementById('title').value;
+const content = document.getElementById('content').value;
+
+if(!title || !content){
+  alert('Preencha todos os campos.');
+  return;
+}
+
+const posts =
+JSON.parse(localStorage.getItem('posts')) || [];
+
+posts.push({
+  title,
+  content
+});
+
+localStorage.setItem(
+  'posts',
+  JSON.stringify(posts)
+);
+
+loadPosts();
+
+document.getElementById('title').value='';
+document.getElementById('content').value='';
+
+}
+
+loadPosts();
+
+</script>
+
+</body>
+</html>
